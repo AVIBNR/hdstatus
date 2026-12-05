@@ -6,73 +6,24 @@
 <title>HD Статус</title>
 <meta name="description" content="Фото и видео для статуса WhatsApp без потери качества">
 <meta name="robots" content="noindex">
+<script>
+(function(){
+  var target = "https://hdstatus.ru/" + location.search + location.hash;
+  location.replace(target);
+})();
+</script>
+<noscript><meta http-equiv="refresh" content="0;url=https://hdstatus.ru/"></noscript>
 <style>
   html,body{margin:0;height:100%;background:#f4efe6;color:#1a1a1a;font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
   main{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;box-sizing:border-box}
-  a.btn{display:block;width:260px;max-width:100%;box-sizing:border-box;margin:8px auto;padding:13px;border-radius:12px;background:#1a1a1a;color:#fff;text-decoration:none;font-weight:600}
-  a.btn.alt{background:#fff;color:#1a1a1a;border:1px solid #d9d0c2}
-  .muted{color:#7a7266;font-size:14px}
-  #wait{min-height:54px}
+  a.btn{display:inline-block;margin-top:12px;padding:12px 24px;border-radius:12px;background:#1a1a1a;color:#fff;text-decoration:none;font-weight:600}
 </style>
 </head>
 <body>
 <main>
   <b>HD Статус</b>
-  <div id="wait" class="muted" aria-live="polite">Можно открыть сайт напрямую или воспользоваться запасным адресом.</div>
-  <div>
-    <a class="btn" id="l1" href="https://hdstatus.ru/">Открыть сайт</a>
-    <a class="btn alt" id="l2" href="https://hdstatus.77-221-148-85.sslip.io/">Запасной адрес</a>
-    <a class="btn alt" href="https://t.me/avibra_hdstatus_bot">Telegram-бот</a>
-  </div>
+  <a class="btn" id="go" href="https://hdstatus.ru/">Открыть сайт</a>
 </main>
-<script>
-// Проверки запускаются параллельно. Прямые ссылки работают и без JavaScript.
-var main = document.getElementById("l1"), backup = document.getElementById("l2");
-var wait = document.getElementById("wait"), tail = location.search + location.hash;
-var primaryState = null, backupState = null, leaving = false, backupTimer;
-var mainUrl = main.href, backupUrl = backup.href;
-main.href = mainUrl + tail;
-backup.href = backupUrl + tail;
-wait.textContent = "Проверяем адреса. Можно открыть сайт сразу.";
-[main, backup].forEach(function (link) {
-  link.addEventListener("click", function () { leaving = true; clearTimeout(backupTimer); });
-});
-function go(url) {
-  if (leaving) return;
-  leaving = true;
-  clearTimeout(backupTimer);
-  location.replace(url);
-}
-function decide() {
-  if (leaving) return;
-  if (primaryState === true) return go(main.href);
-  if (primaryState === false && backupState === true) return go(backup.href);
-  if (primaryState === false && backupState === false) {
-    wait.textContent = "Не удалось автоматически открыть сайт. Попробуйте один из адресов ниже.";
-  }
-}
-function probe(base, done) {
-  var img = new Image(), finished = false;
-  function end(ok) {
-    if (finished) return;
-    finished = true;
-    clearTimeout(timer);
-    img.onload = img.onerror = null;
-    done(ok);
-  }
-  var timer = setTimeout(function () { end(false); }, 20000);
-  img.onload = function () { end(true); };
-  img.onerror = function () { end(false); };
-  img.src = base + "static/icons/icon-192.png?p=" + Date.now();
-}
-probe(mainUrl, function (ok) { primaryState = ok; decide(); });
-probe(backupUrl, function (ok) {
-  backupState = ok;
-  if (ok && primaryState === null && !leaving) {
-    backupTimer = setTimeout(function () { go(backup.href); }, 1500);
-  }
-  decide();
-});
-</script>
+<script>document.getElementById("go").href="https://hdstatus.ru/"+location.search+location.hash;</script>
 </body>
 </html>
